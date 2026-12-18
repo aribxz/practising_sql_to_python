@@ -1,6 +1,6 @@
 # ML Prediction & Feedback Tracker
 
-A Python Flask and PostgreSQL-based project for recording machine learning predictions, collecting actual feedback, and tracking model performance through SQL queries and Pandas.
+A Python Flask and PostgreSQL project for recording machine learning predictions, collecting actual feedback, and tracking model performance through SQL queries and Pandas.
 
 ## Overview
 
@@ -34,15 +34,14 @@ The current implementation uses a rule-based dummy prediction function. It can l
 ## Project Structure
 
 ```text
-ML-Prediction-Tracker/
+practising_sql_to_python/
 │
-├── app.py
-├── db.py
-├── test_connection.py
-├── test_api.py
-├── analysis.py
-├── requirements.txt
-├── .env.example
+├── app.py               # Flask API and prediction/feedback endpoints
+├── db.py                # PostgreSQL connection helper
+├── analytics.py         # Pandas analysis of prediction records
+├── test.py              # API endpoint tests
+├── requirements.txt     # Python dependencies
+├── .env.example         # Example environment variables
 ├── .gitignore
 └── README.md
 ```
@@ -79,11 +78,9 @@ Stores prediction records and actual feedback.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ML-Prediction-Tracker.git
-cd ML-Prediction-Tracker
+git clone https://github.com/aribxz/practising_sql_to_python.git
+cd practising_sql_to_python
 ```
-
-Replace `YOUR-USERNAME` with your GitHub username.
 
 ### 2. Create a virtual environment
 
@@ -113,7 +110,7 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root using `.env.example` as a template:
 
 ```env
 DB_HOST=localhost
@@ -125,7 +122,7 @@ DB_PASSWORD=your_postgres_password
 
 Replace the password with your local PostgreSQL password.
 
-Never commit your actual `.env` file to GitHub.
+Never commit your actual `.env` file to GitHub. It is excluded by `.gitignore`.
 
 ### 5. Set up PostgreSQL
 
@@ -166,8 +163,10 @@ VALUES ('Sentiment Classifier', '1.0');
 
 ### 6. Test the database connection
 
+With the virtual environment active and `.env` configured:
+
 ```bash
-python test_connection.py
+python -c "from db import get_connection; conn = get_connection(); print('Database connection successful'); conn.close()"
 ```
 
 ### 7. Run the Flask application
@@ -243,7 +242,7 @@ Keep the Flask application running in one terminal.
 Open another terminal, activate the virtual environment, and execute:
 
 ```bash
-python test_api.py
+python test.py
 ```
 
 The test script checks:
@@ -257,7 +256,7 @@ The test script checks:
 Run:
 
 ```bash
-python analysis.py
+python analytics.py
 ```
 
 The analysis script retrieves prediction records from PostgreSQL and loads them into a Pandas DataFrame.
